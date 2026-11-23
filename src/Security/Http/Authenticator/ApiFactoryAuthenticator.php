@@ -147,8 +147,17 @@ abstract class ApiFactoryAuthenticator extends AbstractAuthenticator implements 
 
         if ($response instanceof RedirectResponse && $this->options['state_enabled']) {
             $qs = \sprintf('%s=', $this->options['state_parameter']);
-            if (!preg_match('/[?&]'.preg_quote($qs, '/').'/', $targetUrl = $response->getTargetUrl())) {
-                $response->setTargetUrl($targetUrl .= (str_contains($targetUrl, '?') ? '&' : '?').$qs.$this->csrfTokenManager->getToken(static::class)->getValue());
+            $targetUrl = $response->getTargetUrl();
+
+            $fragment = '';
+            if (false !== $pos = strpos($targetUrl, '#')) {
+                $fragment = substr($targetUrl, $pos);
+                $targetUrl = substr($targetUrl, 0, $pos);
+            }
+
+            if (!preg_match('/[?&]'.preg_quote($qs, '/').'/', $targetUrl)) {
+                $targetUrl .= (str_contains($targetUrl, '?') ? '&' : '?').$qs.$this->csrfTokenManager->getToken(static::class)->getValue();
+                $response->setTargetUrl($targetUrl.$fragment);
             }
         }
 
