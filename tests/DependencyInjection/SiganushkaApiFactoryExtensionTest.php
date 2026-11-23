@@ -79,6 +79,22 @@ class SiganushkaApiFactoryExtensionTest extends TestCase
         static::assertTrue($container->hasAlias(TestConfiguration::class.' $test2Configuration'));
     }
 
+    public function testAvailablePackages(): void
+    {
+        $extension = new SiganushkaApiFactoryExtension();
+        $extension->addPackage('test', TestConfiguration::class);
+        $extension->addPackage('missing', 'NonExistingConfigurationClass');
+
+        static::assertSame([
+            'test' => TestConfiguration::class,
+            'missing' => 'NonExistingConfigurationClass',
+        ], $extension->getPackages());
+
+        static::assertSame([
+            'test' => TestConfiguration::class,
+        ], $extension->getAvailablePackages());
+    }
+
     private function createContainerWithConfig(array $config = []): ContainerBuilder
     {
         $extension = new SiganushkaApiFactoryExtension();
