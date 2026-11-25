@@ -18,7 +18,7 @@ class WechatMiniappAuthenticator extends ApiFactoryAuthenticator
 
     public function __construct(Configuration $configuration, SessionKey $sessionKey)
     {
-        $this->sessionKey = $sessionKey->extend(new ConfigurationExtension($configuration));
+        $this->sessionKey = (clone $sessionKey)->extend(new ConfigurationExtension($configuration));
     }
 
     protected function createUserAttributes(string $code): array

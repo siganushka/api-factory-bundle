@@ -19,7 +19,7 @@ class WechatOpenAuthenticator extends ApiFactoryAuthenticator
 
     public function __construct(Configuration $configuration, Qrcode $client)
     {
-        $this->client = $client->extend(new ConfigurationExtension($configuration));
+        $this->client = (clone $client)->extend(new ConfigurationExtension($configuration));
     }
 
     protected function createEntryPointResponse(string $redirectUri): RedirectResponse
