@@ -13,16 +13,16 @@
     ],
     "require": {
         "php": ">=8.2",
-        "siganushka/api-factory": "^1.3",
+        "siganushka/api-factory": "^1.4@dev",
         "symfony/config": "^7.4|^8.0",
         "symfony/dependency-injection": "^7.4|^8.0",
         "symfony/http-kernel": "^7.4|^8.0"
     },
     "require-dev": {
-        "siganushka/alipay-api": "^1.3",
-        "siganushka/github-api": "^1.3",
-        "siganushka/wechat-api": "^1.3",
-        "siganushka/wxpay-api": "^1.3",
+        "siganushka/alipay-api": "^1.4@dev",
+        "siganushka/github-api": "^1.4@dev",
+        "siganushka/wechat-api": "^1.4@dev",
+        "siganushka/wxpay-api": "^1.4@dev",
         "symfony/security-bundle": "^7.4|^8.0"
     },
     "autoload": {
